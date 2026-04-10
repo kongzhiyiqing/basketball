@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Rugby - Player Details</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/player_details.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-radar"></script>
+    
+</head>
+<body>
+<!-- Header -->
+<header>
+    <div class="container header-container">
+        <div class="header-left">
+            <div class="logo-square">
+                <a href="index.html">
+                    <img src="https://pic.rmb.bdstatic.com/bjh/news/786970742cdb27d5022ca6026a723a583539.jpeg" alt="Logo" class="logo">
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="team.html">Teams</a>
+                <a href="player.html" class="active">Players</a>
+                <a href="matches.html">Matches</a>
+            </nav>
+        </div>
+        <button id="loginBtn" class="btn btn-outline">Login/Register</button>
+
+        <!-- User Menu (shown when logged in) -->
+        <div id="userMenu" class="user-menu" style="display: none;">
+            <div class="user-button" onclick="toggleUserDropdown()">
+                <div class="user-avatar">U</div>
+                <span>Username</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 11l4-4H4l4 4z"/>
+                </svg>
+            </div>
+            <div id="userDropdown" class="user-dropdown">
+                <a href="personal_center.html" class="user-dropdown-item">Personal Center</a>
+                <a href="#" class="user-dropdown-item logout" onclick="logout()">Logout</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1 class="hero-title">Let's Get to Know This Player</h1>
+        <p class="hero-subtitle">Every player is an indispensable part of our team. Let's learn about their stories and skills.</p>
+        <div class="team-badge" id="playerTeam">Team: Advanced Team</div>
+    </div>
+</section>
+
+<!-- Player Details Section -->
+<section class="player-details-section">
+    <div class="container">
+        <div class="player-details-container">
+            <!-- Player Image -->
+            <div class="player-image-container">
+                <img id="playerImage" src="https://seal-img.nos-jd.163yun.com/obj/w5rCgMKVw6DCmGzCmsK-/59095341481/e8f6/79f1/8f84/674d4fac9657c876748af2f8e26f528f.jpg" alt="Player photo" class="player-image">
+            </div>
+
+            <!-- Player Content -->
+            <div class="player-content">
+            <!-- Player Info -->
+            <div class="player-info">
+                    <h2 id="playerName" class="player-name"></h2>
+                    <p id="playerPosition" class="player-position"></p>
+                </div>
+
+                <!-- Radar Chart Area -->
+                <div class="radar-charts-container">
+                    <div class="radar-chart-box">
+                        <h3 id="chart1Title" class="radar-chart-title"></h3>
+                        <div class="stats-container">
+                            <canvas id="chart1"></canvas>
+                        </div>
+                    </div>
+                    <div class="radar-chart-box">
+                        <h3 id="chart2Title" class="radar-chart-title"></h3>
+                        <div class="stats-container">
+                            <canvas id="chart2"></canvas>
+                        </div>
+            </div>
+                    <div class="radar-chart-box">
+                        <h3 id="chart3Title" class="radar-chart-title"></h3>
+                <div class="stats-container">
+                            <canvas id="chart3"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="back-button" onclick="goBackToPlayers()">Back to Players List</button>
+            </div>
+        </div>
+    </div>
+</section>
+    <script src="js/common.js"></script>
+
+
+    <script src="js/player_details.js"></script>
+</body>
+</html>

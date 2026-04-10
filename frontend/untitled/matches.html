@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Rugby - Matches</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/matches.css">
+
+</head>
+<body>
+<!-- Header -->
+<header>
+    <div class="container header-container">
+        <div class="header-left">
+            <div class="logo-square">
+                <a href="index.html">
+                    <img src="https://pic.rmb.bdstatic.com/bjh/news/786970742cdb27d5022ca6026a723a583539.jpeg" alt="Logo" class="logo">
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="team.html">Teams</a>
+                <a href="player.html">Players</a>
+                <a href="matches.html" class="active">Matches</a>
+            </nav>
+        </div>
+        <button id="loginBtn" class="btn btn-outline">Login/Register</button>
+
+        <!-- User Menu (shown when logged in) -->
+        <div id="userMenu" class="user-menu" style="display: none;">
+            <div class="user-button" onclick="toggleUserDropdown()">
+                <div class="user-avatar">U</div>
+                <span>Username</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 11l4-4H4l4 4z"/>
+                </svg>
+            </div>
+            <div id="userDropdown" class="user-dropdown">
+                <a href="personal_center.html" class="user-dropdown-item">Personal Center</a>
+                <a href="#" class="user-dropdown-item logout" onclick="logout()">Logout</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1 class="hero-title">Match Information Overview</h1>
+        <p class="hero-description">Stay updated with the latest match dynamics, including schedules, results, and highlights</p>
+    </div>
+</section>
+
+<!-- Matches Section -->
+<section class="matches-section">
+    <div class="container">
+        <!-- Match Schedule -->
+        <div class="match-schedule">
+            <div class="schedule-header">
+                <h2 class="schedule-title">Match Schedule</h2>
+                <p class="schedule-description">View match dates, times, and locations. Click on an entry to see more details (live matches cannot be updated in real-time until the match ends)</p>
+            </div>
+            <div class="schedule-table-container">
+                <table class="schedule-table">
+                    <thead>
+                    <tr>
+                        <th>Date and Time</th>
+                        <th>Location</th>
+                        <th>Teams</th>
+                        <th>Score</th>
+                        <th>Opponent</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody id="matchTableBody">
+                    <!-- Match rows will be dynamically loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Match Details -->
+        <div class="match-details">
+            <div class="details-header">
+                <h2 class="details-title">Match Details</h2>
+            </div>
+            <div class="halves-container">
+                <!-- First Half -->
+                <div class="half-section">
+                    <h3 class="half-title">First Half</h3>
+                    <div class="score-display">
+                        <div class="team-score">
+                            <div class="team-name" id="firstHalfTeam1"></div>
+                            <div class="score" id="firstHalfScore1">0</div>
+                        </div>
+                        <div class="score-separator">:</div>
+                        <div class="team-score">
+                            <div class="team-name" id="firstHalfTeam2"></div>
+                            <div class="score" id="firstHalfScore2">0</div>
+                        </div>
+                    </div>
+                    <div class="half-details" id="firstHalfDetails">
+                        <!-- Events will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Second Half -->
+                <div class="half-section">
+                    <h3 class="half-title">Second Half</h3>
+                    <div class="score-display">
+                        <div class="team-score">
+                            <div class="team-name" id="secondHalfTeam1"></div>
+                            <div class="score" id="secondHalfScore1">0</div>
+                        </div>
+                        <div class="score-separator">:</div>
+                        <div class="team-score">
+                            <div class="team-name" id="secondHalfTeam2"></div>
+                            <div class="score" id="secondHalfScore2">0</div>
+                        </div>
+                    </div>
+                    <div class="half-details" id="secondHalfDetails">
+                        <!-- Events will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <script src="js/common.js"></script>
+
+
+    <script src="js/matches.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Rugby - Players</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/player.css">
+
+</head>
+<body>
+<!-- Header -->
+<header>
+    <div class="container header-container">
+        <div class="header-left">
+            <div class="logo-square">
+                <a href="index.html">
+                    <img src="https://pic.rmb.bdstatic.com/bjh/news/786970742cdb27d5022ca6026a723a583539.jpeg" alt="Logo" class="logo">
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="team.html">Teams</a>
+                <a href="player.html" class="active">Players</a>
+                <a href="matches.html">Matches</a>
+            </nav>
+        </div>
+        <button id="loginBtn" class="btn btn-outline">Login/Register</button>
+
+        <!-- User Menu (shown when logged in) -->
+        <div id="userMenu" class="user-menu" style="display: none;">
+            <div class="user-button" onclick="toggleUserDropdown()">
+                <div class="user-avatar">U</div>
+                <span>Username</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 11l4-4H4l4 4z"/>
+                </svg>
+            </div>
+            <div id="userDropdown" class="user-dropdown">
+                <a href="personal_center.html" class="user-dropdown-item">Personal Center</a>
+                <a href="#" class="user-dropdown-item logout" onclick="logout()">Logout</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1 class="hero-title">Player Roster</h1>
+        <h2 class="hero-subtitle">Meet the players of our teams</h2>
+        <p class="hero-description">Every player is an integral part of our team. Let's get to know these outstanding athletes</p>
+
+        <!-- Team Tabs -->
+        <div class="team-tabs">
+            <button class="team-tab active" data-team="junior">Junior Team</button>
+            <button class="team-tab" data-team="intermediate">Intermediate Team</button>
+            <button class="team-tab" data-team="advanced">Advanced Team</button>
+        </div>
+    </div>
+</section>
+
+<!-- Players Section -->
+<section class="players-section">
+    <div class="container">
+        <div class="players-grid" id="playersGrid">
+            <!-- Player cards will be dynamically loaded here -->
+        </div>
+    </div>
+</section>
+    <script src="js/common.js"></script>
+
+
+    <script src="js/player.js"></script>
+</body>
+</html>

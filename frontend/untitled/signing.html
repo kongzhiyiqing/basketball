@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Rugby - signing</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/signing.css">
+
+</head>
+<body>
+<!-- Background elements -->
+<div class="bg-pattern"></div>
+<div class="bg-overlay"></div>
+
+<!-- Back button -->
+<a href="index.html" class="back-btn">← Back</a>
+
+<!-- Signup container -->
+<div class="signup-container">
+    <div class="logo">logo</div>
+    <div class="welcome">Join the rugby club</div>
+
+    <!-- Progress bar -->
+    <div class="progress-container" id="progressContainer">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="step visible active" data-step="1" data-display-step="1">1</div>
+        <div class="step" data-step="2" data-display-step="2">2</div>
+        <div class="step" data-step="3" data-display-step="3">3</div>
+        <div class="step" data-step="4" data-display-step="4">4</div>
+        <div class="step" data-step="5" data-display-step="5">5</div>
+    </div>
+
+    <form action="#" method="post" id="signupForm">
+        <!-- Step 1: Basic Information -->
+        <div class="form-step active" id="step1">
+            <div class="form-group">
+                <label for="username" class="form-label required">User name</label>
+                <input type="text" id="username" name="username" class="form-input" placeholder="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="form-label required">Email address</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="Email address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone" class="form-label required">Telephone number</label>
+                <input type="tel" id="phone" name="phone" class="form-input" placeholder="Telephone number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="position" class="form-label required">Position</label>
+                <select id="position" name="position" class="form-select" required>
+                    <option value="Non-player member" selected>Non-player member</option>
+                    <option value="Coach">Coach</option>
+                    <option value="Player member">Player member</option>
+                    <option value="Youth Player Member">Youth Player Member</option>
+                    <option value="Chairman/Player Assistant">Chairman/Player Assistant</option>
+                </select>
+            </div>
+
+            <div class="buttons-container">
+                <div></div> <!-- Empty div for flex spacing -->
+                <button type="button" class="btn btn-next" id="nextToStep2" disabled>Next step</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Basic Details -->
+        <div class="form-step" id="step2">
+            <div class="form-row">
+                <div class="form-column">
+                    <h4 class="form-column-title">Basic information</h4>
+                    <div class="form-group">
+                        <label for="birthdate" class="form-label required">Date of Birth</label>
+                        <input type="date" id="birthdate" name="birthdate" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postalCode" class="form-label required">Postal code</label>
+                        <input type="text" id="postalCode" name="postalCode" class="form-input" placeholder="Please enter the postal code." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address" class="form-label required">Address</label>
+                        <input type="text" id="address" name="address" class="form-input" placeholder="Please enter the address." required>
+                    </div>
+                </div>
+
+                <!-- Conditional section for Player Members and Youth Players -->
+                <div class="form-column conditional-section" id="playerBasicSection">
+                    <h4 class="form-column-title">Player information</h4>
+                    <div class="form-group">
+                        <label for="playerName" class="form-label required">Player's name</label>
+                        <input type="text" id="playerName" name="playerName" class="form-input" placeholder="Please enter the player's name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="playerImage" class="form-label required">Player photo link</label>
+                        <input type="url" id="playerImage" name="playerImage" class="form-input" placeholder="Please enter the photo link">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conditional section for Coaches -->
+            <div class="conditional-section" id="coachSection">
+                <h3 class="section-title">Coach Information</h3>
+
+                <div class="form-group">
+                    <label for="coachName" class="form-label required">Name</label>
+                    <input type="text" id="coachName" name="coachName" class="form-input" placeholder="Please enter your name.">
+                </div>
+
+                <div class="form-group">
+                    <label for="photoUrl" class="form-label required">Photo link</label>
+                    <input type="url" id="photoUrl" name="photoUrl" class="form-input" placeholder="Photo link">
+                </div>
+
+                <div class="form-group">
+                    <label for="coachTeamId" class="form-label required">Choose a team</label>
+                    <select id="coachTeamId" name="coachTeamId" class="form-select">
+                        <option value="" disabled selected>Please select the team.</option>
+                        <option value="1">Junior team</option>
+                        <option value="2">Intermediate team</option>
+                        <option value="3">Senior team</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="buttons-container">
+                <button type="button" class="btn btn-prev" id="prevToStep1">The previous step</button>
+                <button type="button" class="btn btn-next" id="nextToStep3" disabled>Next step</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Contact Information -->
+        <div class="form-step" id="step3">
+            <!-- Conditional section for Player Members -->
+            <div class="conditional-section" id="playerContactSection">
+                <h3 class="section-title">Emergency contact person information</h3>
+
+                <div class="form-group">
+                    <label for="teamId" class="form-label required">Choose a team</label>
+                    <select id="teamId" name="teamId" class="form-select">
+                        <option value="" disabled selected>Please select the team.</option>
+                        <option value="1">Junior team</option>
+                        <option value="2">Intermediate team</option>
+                        <option value="3">Senior team</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="emergencyContact" class="form-label required">Emergency contact person</label>
+                    <input type="text" id="emergencyContact" name="emergencyContact" class="form-input" placeholder="Please enter the name of the emergency contact person">
+                </div>
+
+                <div class="form-group">
+                    <label for="emergencyPhone" class="form-label required">Emergency contact phone number</label>
+                    <input type="tel" id="emergencyPhone" name="emergencyPhone" class="form-input" placeholder="Please enter the phone number of the emergency contact person">
+                </div>
+            </div>
+
+            <!-- Conditional section for Youth Player Members -->
+            <div class="conditional-section" id="youthContactSection">
+                <h3 class="section-title">Guardian information</h3>
+
+                <div class="form-group">
+                    <label for="youthTeamId" class="form-label required">Choose a team</label>
+                    <select id="youthTeamId" name="youthTeamId" class="form-select">
+                        <option value="" disabled selected>Please select the team.</option>
+                        <option value="1">Junior team</option>
+                        <option value="2">Intermediate team</option>
+                        <option value="3">Senior team</option>
+                    </select>
+                </div>
+
+                <!-- First Guardian Section -->
+                <div class="sub-section">
+                    <h4 class="sub-section-title">Information of the First Guardian</h4>
+
+                    <div class="form-group">
+                        <label for="guardian1Name" class="form-label required">Name of the First Guardian</label>
+                        <input type="text" id="guardian1Name" name="guardian1Name" class="form-input" placeholder="Please enter the name of the first guardian">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guardian1Relation" class="form-label required">Relationship with players</label>
+                        <input type="text" id="guardian1Relation" name="guardian1Relation" class="form-input" placeholder="Please enter the relationship with the player">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guardian1Phone" class="form-label required">The phone number of the first guardian</label>
+                        <input type="tel" id="guardian1Phone" name="guardian1Phone" class="form-input" placeholder="Please enter the phone number of the first guardian">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guardian1Address" class="form-label required">The address of the first guardian</label>
+                        <input type="text" id="guardian1Address" name="guardian1Address" class="form-input" placeholder="Please enter the address of the first guardian">
+                    </div>
+                </div>
+
+                <!-- Second Guardian Section -->
+                <div class="sub-section">
+                    <h4 class="sub-section-title">Information of the second guardian</h4>
+
+                    <div class="form-group">
+                        <label for="guardian2Name" class="form-label required">Name of the second Guardian</label>
+                        <input type="text" id="guardian2Name" name="guardian2Name" class="form-input" placeholder="Please enter the name of the second guardian">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guardian2Relation" class="form-label required">Relationship with players</label>
+                        <input type="text" id="guardian2Relation" name="guardian2Relation" class="form-input" placeholder="Please enter the relationship with the player">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guardian2Phone" class="form-label required">The phone number of the second guardian</label>
+                        <input type="tel" id="guardian2Phone" name="guardian2Phone" class="form-input" placeholder="Please enter the phone number of the second guardian">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guardian2Address" class="form-label required">The address of the second guardian</label>
+                        <input type="text" id="guardian2Address" name="guardian2Address" class="form-input" placeholder="The address of the second guardian">
+                    </div>
+                </div>
+            </div>
+
+            <div class="buttons-container">
+                <button type="button" class="btn btn-prev" id="prevToStep2">The previous step</button>
+                <button type="button" class="btn btn-next" id="nextToStep4" disabled>Next step</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Medical Information -->
+        <div class="form-step" id="step4">
+            <!-- Conditional section for Player Members -->
+            <div class="conditional-section" id="playerMedicalSection">
+                <h3 class="section-title">Doctor's Information</h3>
+
+                <div class="form-group">
+                    <label for="doctorName" class="form-label required">Doctor's Name</label>
+                    <input type="text" id="doctorName" name="doctorName" class="form-input" placeholder="Please enter the doctor's name">
+                </div>
+
+                <div class="form-group">
+                    <label for="doctorAddress" class="form-label required">Doctor's Address</label>
+                    <input type="text" id="doctorAddress" name="doctorAddress" class="form-input" placeholder="Please enter the doctor's address">
+                </div>
+
+                <div class="form-group">
+                    <label for="doctorPhone" class="form-label required">Doctor's phone number</label>
+                    <input type="tel" id="doctorPhone" name="doctorPhone" class="form-input" placeholder="Doctor's phone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="playerPosition" class="form-label required">Player position</label>
+                    <select id="playerPosition" name="playerPosition" class="form-select">
+                        <option value="" disabled selected>Please select the player position</option>
+                        <option value="POINT_GUARD">(Point Guard)</option>
+                        <option value="SHOOTING_GUARD"> (Shooting Guard)</option>
+                        <option value="SMALL_FORWARD">(Small Forward)</option>
+                        <option value="POWER_FORWARD">(Power Forward)</option>
+                        <option value="CENTER"> (Center)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="healthIssues" class="form-label">Known Health Issues (Optional)</label>
+                    <textarea id="healthIssues" name="healthIssues" class="form-input" placeholder="Please enter any known health issues (if any)" rows="3"></textarea>
+                </div>
+            </div>
+
+            <!-- Conditional section for Youth Player Members -->
+            <div class="conditional-section" id="youthMedicalSection">
+                <h3 class="section-title">Doctor's Information</h3>
+
+                <div class="form-group">
+                    <label for="youthDoctorName" class="form-label required">Doctor's Name</label>
+                    <input type="text" id="youthDoctorName" name="youthDoctorName" class="form-input" placeholder="Please enter the doctor's name">
+                </div>
+
+                <div class="form-group">
+                    <label for="youthDoctorAddress" class="form-label required">Doctor's Address</label>
+                    <input type="text" id="youthDoctorAddress" name="youthDoctorAddress" class="form-input" placeholder="Please enter the doctor's address">
+                </div>
+
+                <div class="form-group">
+                    <label for="youthDoctorPhone" class="form-label required">Doctor's phone number</label>
+                    <input type="tel" id="youthDoctorPhone" name="youthDoctorPhone" class="form-input" placeholder="Doctor's phone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="youthPlayerPosition" class="form-label required">Player position</label>
+                    <select id="youthPlayerPosition" name="youthPlayerPosition" class="form-select">
+                        <option value="" disabled selected>Please select the player position</option>
+                        <option value="POINT_GUARD">(Point Guard)</option>
+                        <option value="SHOOTING_GUARD"> (Shooting Guard)</option>
+                        <option value="SMALL_FORWARD">(Small Forward)</option>
+                        <option value="POWER_FORWARD">(Power Forward)</option>
+                        <option value="CENTER"> (Center)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="youthHealthIssues" class="form-label">Known Health Issues (Optional)</label>
+                    <textarea id="youthHealthIssues" name="youthHealthIssues" class="form-input" placeholder="Please enter any known health issues (if any)" rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="buttons-container">
+                <button type="button" class="btn btn-prev" id="prevToStep3">Previous</button>
+                <button type="button" class="btn btn-next" id="nextToStep5" disabled>Next</button>
+            </div>
+        </div>
+
+        <!-- Step 5: Account Setup -->
+        <div class="form-step" id="step5">
+            <div class="form-group">
+                <label for="password" class="form-label required">Password</label>
+                <input type="password" id="password" name="password" class="form-input" placeholder="Please enter password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword" class="form-label required">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" placeholder="Please enter password again" required>
+            </div>
+
+            <div class="buttons-container">
+                <button type="button" class="btn btn-prev" id="prevToStep4">Previous</button>
+                <div class="submit-container">
+                    <button type="submit" class="btn btn-submit" id="submitBtn" disabled>Register</button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <!-- Success message (shown after form submission) -->
+    <div class="success-message" id="successMessage">
+        <div class="success-icon">✓</div>
+        <h2 class="success-title">Registration Successful!</h2>
+        <p class="success-text">Your account has been created. Please login to continue.</p>
+        <a href="Login.html" class="btn btn-next">Login Now</a>
+    </div>
+
+    <div class="login-link">
+        Already have an account? <a href="Login.html">Login Now</a>
+    </div>
+</div>
+    <script src="js/common.js"></script>
+
+
+    <script src="js/signing.js"></script>
+</body>
+</html>

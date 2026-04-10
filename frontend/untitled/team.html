@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Rugby - Teams</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/team.css">
+
+</head>
+<body>
+<!-- Header -->
+<header>
+    <div class="container header-container">
+        <div class="header-left">
+            <div class="logo-square">
+                <a href="index.html">
+                    <img src="https://pic.rmb.bdstatic.com/bjh/news/786970742cdb27d5022ca6026a723a583539.jpeg" alt="Logo" class="logo">
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="team.html" class="active">Teams</a>
+                <a href="player.html">Players</a>
+                <a href="matches.html">Matches</a>
+            </nav>
+        </div>
+        <button id="loginBtn" class="btn btn-outline">Login/Register</button>
+
+        <!-- User Menu (shown when logged in) -->
+        <div id="userMenu" class="user-menu" style="display: none;">
+            <div class="user-button" onclick="toggleUserDropdown()">
+                <div class="user-avatar">U</div>
+                <span>Username</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 11l4-4H4l4 4z"/>
+                </svg>
+            </div>
+            <div id="userDropdown" class="user-dropdown">
+                <a href="personal_center.html" class="user-dropdown-item">Personal Center</a>
+                <a href="#" class="user-dropdown-item logout" onclick="logout()">Logout</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1 class="hero-title">Welcome to Our Teams</h1>
+        <h2 class="hero-subtitle" id="teamName">Junior Team</h2>
+        <p class="hero-description">Choose your favorite team</p>
+        <p class="hero-description">These teams are the pride of our club, here you will learn more about our teams</p>
+
+        <!-- Team Tabs -->
+        <div class="team-tabs">
+            <button class="team-tab active" data-team="1">Junior Team</button>
+            <button class="team-tab" data-team="2">Intermediate Team</button>
+            <button class="team-tab" data-team="3">Senior Team</button>
+        </div>
+    </div>
+</section>
+
+<!-- Team Info Container - New Layout -->
+<section class="team-info-container">
+    <div class="container">
+        <div class="team-info-flex">
+            <!-- Team Photo Section -->
+            <div class="team-photo-section">
+                <div class="team-photo" id="teamPhoto">
+                    <img src="https://seal-img.nos-jd.163yun.com/obj/w5rCgMKVw6DCmGzCmsK-/59095341481/e8f6/79f1/8f84/674d4fac9657c876748af2f8e26f528f.jpg" alt="Team Photo">
+                </div>
+            </div>
+
+            <!-- Team Content Section -->
+            <div class="team-content-section">
+                <!-- Team Mission Section -->
+                <div class="team-mission">
+                    <h2 class="mission-title">Team Spirit and Values</h2>
+                    <div class="mission-content" id="teamMission">
+                        <h3 class="section-subtitle">Explore Our Team's Mission</h3>
+                        <p class="mission-text">We are dedicated to fostering team spirit and encouraging each member to reach their full potential.</p>
+                        <p class="mission-text">Through unwavering effort and determination, we have created countless glorious moments both on and off the field.</p>
+                        <p class="mission-text">Our goal is to bring passion and hope to our fans and become their pride.</p>
+                    </div>
+                </div>
+
+                <!-- Team Stats Section -->
+                <div class="team-stats">
+                    <div class="stats-container" id="teamStats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="foundingYear">2004</div>
+                            <div class="stat-label">Team Founded</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="victories">14</div>
+                            <div class="stat-label">Victories</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="matches">30</div>
+                            <div class="stat-label">Matches Played</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Coaches Section with Gold Accents -->
+<section class="coaches-section">
+    <!-- Gold decorative elements -->
+    <div class="gold-accent gold-accent-1"></div>
+    <div class="gold-accent gold-accent-2"></div>
+    <div class="gold-accent gold-accent-3"></div>
+    <div class="gold-accent gold-accent-4"></div>
+    <div class="gold-dots"></div>
+    <div class="gold-lines"></div>
+
+    <div class="container">
+        <h2 class="section-title">Our Coaching Staff</h2>
+        <p class="section-subtitle">Our coaching team drives the team forward with professionalism and passion</p>
+
+        <div class="coaches-grid" id="coachesGrid">
+            <!-- Coaches will be dynamically loaded here -->
+        </div>
+    </div>
+</section>
+
+<!-- Players Section -->
+<section class="players-section">
+    <div class="container">
+        <h2 class="section-title">Team Players</h2>
+        <p class="section-subtitle">Every player in our team is a respected warrior of the club, stepping onto the field like fearless heroes advancing towards victory</p>
+
+        <div class="players-grid" id="playersGrid">
+            <!-- Players will be dynamically loaded here -->
+        </div>
+
+        <div class="view-all-players">
+            <a href="player.html" class="view-all-link">View All Team Players</a>
+        </div>
+    </div>
+</section>
+    <script src="js/common.js"></script>
+
+
+    <script src="js/team.js"></script>
+</body>
+</html>
